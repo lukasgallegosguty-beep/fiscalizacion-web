@@ -1,0 +1,12 @@
+{
+  "categoria": "agujas-hipodermicas",
+  "nombre": "Agujas hipodérmicas",
+  "fecha": "2026-11-30",
+  "dia": "lunes",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_agujas-hipodermicas_30-11-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 94,
+  "notas": "Se descartaron 8 ofertas por jurisdicción (España: JMEDIS x2, DH Material Médico; Venezuela: Cru-mar; Argentina: Gauss Bio, Latinafy; México: WeCare Pharma; Perú: Alca Company). Bloquearon el acceso Mercado Libre y Ripley (403), Lider (anti-robot) y Tu Punto Estético (no resolvió); Falabella se lee pero sin enlaces de producto."
+}
