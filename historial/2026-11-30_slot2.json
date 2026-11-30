@@ -1,0 +1,12 @@
+{
+  "categoria": "autotest-vih",
+  "nombre": "Autotest VIH",
+  "fecha": "2026-11-30",
+  "dia": "lunes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_autotest-vih_30-11-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 2,
+  "detectados": 2,
+  "notas": "Mercado Libre respondió 403 y Farmacias Ahumada HTTP 500: las publicaciones sin registro de esta semana (ML sin marca 4ta generación y pack Acua-Naser) quedaron en la hoja Búsquedas Marketplace como prioritarias. 4 ofertas descartadas por jurisdicción (1 de España, 3 de Mercado Libre México) y 3 kits de uso profesional fuera de categoría (Accu-Tell, Alltest y Artron de QuoRux, este último sin registro: derivar a Kits VIH profesional)."
+}
