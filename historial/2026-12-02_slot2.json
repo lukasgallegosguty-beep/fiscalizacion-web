@@ -1,0 +1,12 @@
+{
+  "categoria": "jeringas-con-agujas",
+  "nombre": "Jeringas con agujas hipodérmicas",
+  "fecha": "2026-12-02",
+  "dia": "miércoles",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_jeringas-con-agujas_02-12-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 277,
+  "notas": "Se descartaron por jurisdicción 21 ofertas de sitios extranjeros sin venta a Chile (México, Colombia, Perú, España, EE.UU., Uruguay). Mercado Libre, Ripley, Yapo y Lider bloquearon el acceso (403/anti-bot) y Hites, Paris y Rappi no mostraron productos sin JavaScript; además se dejaron fuera 15 ofertas sin marca de tiendas veterinarias o agrícolas, por el criterio de la reunión de noviembre."
+}
