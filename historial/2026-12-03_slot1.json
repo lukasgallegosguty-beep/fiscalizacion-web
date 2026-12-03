@@ -1,0 +1,12 @@
+{
+  "categoria": "jeringas-hipodermicas",
+  "nombre": "Jeringas hipodérmicas",
+  "fecha": "2026-12-03",
+  "dia": "jueves",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_jeringas-hipodermicas_03-12-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 18,
+  "notas": "Se descartaron por jurisdicción unas 12 ofertas (México: WeCare Pharma, Outlet Médico, Sears; Colombia: Éxito, Farmatodo; España: Fisher Scientific; EE.UU.: Jeffers Pet, Amazon; Argentina, Canadá, Malta y Australia) y 24 jeringas de punta catéter o excéntrica de 50-60 mL, fuera de alcance según el criterio del 19-11. Mercado Libre bloqueó el acceso (verificación de cuenta) y Ripley respondió 403; las jeringas con aguja halladas se dejaron para la categoría Jeringas con agujas."
+}
