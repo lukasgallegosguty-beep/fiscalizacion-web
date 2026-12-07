@@ -1,0 +1,12 @@
+{
+  "categoria": "autotest-vih",
+  "nombre": "Autotest VIH",
+  "fecha": "2026-12-07",
+  "dia": "lunes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_autotest-vih_07-12-2026.xlsx",
+  "inspector": "lgallegos@ispch.cl",
+  "hallazgos": 0,
+  "detectados": 0,
+  "notas": "10 ofertas descartadas por jurisdicción (Panbio en abbottienda.com de México, Mylan en 7 farmacias españolas, Panbio en farmatodo.com.co); ninguna oferta nueva vigente fuera de las ya reportadas. Mercado Libre bloqueó el acceso (403) y farmalatina.cl estaba caído: ver hoja Búsquedas Marketplace, con 2 publicaciones de ML sin marca para revisar a mano."
+}
