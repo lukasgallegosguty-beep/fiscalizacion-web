@@ -106,6 +106,12 @@ const TIPO_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.s
 const TIPO_PLANILLA = 'application/vnd.google-apps.spreadsheet';
 const TIPO_CARPETA = 'application/vnd.google-apps.folder';
 
+// Cortes de red breves entre Google y GitHub o Drive: una lectura se reintenta a
+// los 2 y a los 5 segundos antes de darla por fallida. Ver traer_.
+const ESPERAS_RED = [2000, 5000];
+const HTTP_PASAJERO = [502, 503, 504];
+const RE_RED_PASAJERA = /Address unavailable|Dirección no disponible|DNS|Timeout|tiempo de espera|timed out|Unexpected error|Error inesperado/i;
+
 // Lo que el script recuerda, en las propiedades del proyecto.
 const PROCESADO = 'procesado:';        // un correo ya procesado
 const ALERTADO = 'alertado:';          // un aviso ya enviado
@@ -247,7 +253,7 @@ function probarConexion() {
   if (!token) {
     throw new Error('Falta GITHUB_TOKEN en las propiedades del proyecto (INSTALAR.md, paso 3).');
   }
-  const lectura = UrlFetchApp.fetch(urlContenido_(CONFIG.carpeta + '/README.md') +
+  const lectura = traer_(urlContenido_(CONFIG.carpeta + '/README.md') +
     '?ref=' + encodeURIComponent(CONFIG.rama),
     { method: 'get', headers: cabeceras_(token), muteHttpExceptions: true });
   if (lectura.getResponseCode() !== 200) {
@@ -256,7 +262,7 @@ function probarConexion() {
   // Una escritura sin contenido: GitHub revisa el permiso antes que el
   // contenido, así que un 422 significa «tienes permiso, pero falta el
   // archivo», sin crear nada en el repositorio.
-  const escritura = UrlFetchApp.fetch(urlContenido_(CONFIG.carpeta + '/.prueba-de-permiso'), {
+  const escritura = traer_(urlContenido_(CONFIG.carpeta + '/.prueba-de-permiso'), {
     method: 'put', headers: cabeceras_(token), contentType: 'application/json',
     payload: JSON.stringify({ message: 'prueba de permiso', branch: CONFIG.rama }),
     muteHttpExceptions: true,
@@ -754,7 +760,7 @@ function huella_(hojas) {
 }
 
 function exportar_(id) {
-  const r = UrlFetchApp.fetch(DRIVE + '/' + encodeURIComponent(id) + '/export?mimeType=' + encodeURIComponent(TIPO_XLSX),
+  const r = traer_(DRIVE + '/' + encodeURIComponent(id) + '/export?mimeType=' + encodeURIComponent(TIPO_XLSX),
     { method: 'get', headers: autorizacionDrive_(), muteHttpExceptions: true });
   if (r.getResponseCode() !== 200) {
     throw new Error(errorDrive_(r.getResponseCode(), r.getContentText(), 'exportar la planilla ' + id));
@@ -887,7 +893,7 @@ function crearPlanilla_(titulo, carpeta, bytes) {
     JSON.stringify(meta) + '\r\n--' + limite + '\r\nContent-Type: ' + TIPO_XLSX + '\r\n\r\n';
   const cola = '\r\n--' + limite + '--';
   const cuerpo = Utilities.newBlob(cabeza).getBytes().concat(bytes, Utilities.newBlob(cola).getBytes());
-  const r = UrlFetchApp.fetch(SUBIDA + '?uploadType=multipart&fields=id,webViewLink,modifiedTime', {
+  const r = traer_(SUBIDA + '?uploadType=multipart&fields=id,webViewLink,modifiedTime', {
     method: 'post', contentType: 'multipart/related; boundary=' + limite, payload: cuerpo,
     headers: autorizacionDrive_(), muteHttpExceptions: true,
   });
@@ -912,7 +918,7 @@ function buscarEnDrive_(consulta, campos) {
 
 /** Si el archivo existe y no está en la papelera. */
 function vivo_(id) {
-  const r = UrlFetchApp.fetch(DRIVE + '/' + encodeURIComponent(id) + '?fields=id,trashed',
+  const r = traer_(DRIVE + '/' + encodeURIComponent(id) + '?fields=id,trashed',
     { method: 'get', headers: autorizacionDrive_(), muteHttpExceptions: true });
   if (r.getResponseCode() === 404) return false;
   if (r.getResponseCode() !== 200) throw new Error(errorDrive_(r.getResponseCode(), r.getContentText(), 'revisar el archivo ' + id));
@@ -925,7 +931,7 @@ function driveJson_(metodo, url, cuerpo, que) {
     op.contentType = 'application/json';
     op.payload = JSON.stringify(cuerpo);
   }
-  const r = UrlFetchApp.fetch(url, op);
+  const r = traer_(url, op);
   const codigo = r.getResponseCode();
   if (codigo < 200 || codigo >= 300) throw new Error(errorDrive_(codigo, r.getContentText(), que));
   const texto = r.getContentText();
@@ -1278,7 +1284,7 @@ function autenticaDominio_(valor, dominio) {
 
 /** Los archivos de las carpetas de primer nivel del repositorio, con su sha. */
 function arbolDelRepo_(token) {
-  const r = UrlFetchApp.fetch(API + CONFIG.repositorio + '/git/trees/' + encodeURIComponent(CONFIG.rama) +
+  const r = traer_(API + CONFIG.repositorio + '/git/trees/' + encodeURIComponent(CONFIG.rama) +
     '?recursive=1', { method: 'get', headers: cabeceras_(token), muteHttpExceptions: true });
   if (r.getResponseCode() !== 200) throw new Error(errorGithub_(r.getResponseCode(), r.getContentText()));
   const datos = JSON.parse(r.getContentText());
@@ -1289,7 +1295,7 @@ function arbolDelRepo_(token) {
 }
 
 function blobDeGithub_(token, sha) {
-  const r = UrlFetchApp.fetch(API + CONFIG.repositorio + '/git/blobs/' + sha,
+  const r = traer_(API + CONFIG.repositorio + '/git/blobs/' + sha,
     { method: 'get', headers: cabeceras_(token), muteHttpExceptions: true });
   if (r.getResponseCode() !== 200) throw new Error(errorGithub_(r.getResponseCode(), r.getContentText()));
   return Utilities.base64Decode(JSON.parse(r.getContentText()).content.replace(/\s/g, ''));
@@ -1297,7 +1303,7 @@ function blobDeGithub_(token, sha) {
 
 function subirAGithub_(token, ruta, bytes, mensaje, autor) {
   const url = urlContenido_(ruta);
-  const actual = UrlFetchApp.fetch(url + '?ref=' + encodeURIComponent(CONFIG.rama),
+  const actual = traer_(url + '?ref=' + encodeURIComponent(CONFIG.rama),
     { method: 'get', headers: cabeceras_(token), muteHttpExceptions: true });
   let sha = null;
   if (actual.getResponseCode() === 200) {
@@ -1311,7 +1317,7 @@ function subirAGithub_(token, ruta, bytes, mensaje, autor) {
   const cuerpo = { message: mensaje, content: Utilities.base64Encode(bytes), branch: CONFIG.rama };
   if (autor) cuerpo.author = autor;
   if (sha) cuerpo.sha = sha;
-  const r = UrlFetchApp.fetch(url, {
+  const r = traer_(url, {
     method: 'put', headers: cabeceras_(token), contentType: 'application/json',
     payload: JSON.stringify(cuerpo), muteHttpExceptions: true,
   });
@@ -1323,11 +1329,11 @@ function subirAGithub_(token, ruta, bytes, mensaje, autor) {
 
 function borrarDeGithub_(token, ruta, mensaje) {
   const url = urlContenido_(ruta);
-  const actual = UrlFetchApp.fetch(url + '?ref=' + encodeURIComponent(CONFIG.rama),
+  const actual = traer_(url + '?ref=' + encodeURIComponent(CONFIG.rama),
     { method: 'get', headers: cabeceras_(token), muteHttpExceptions: true });
   if (actual.getResponseCode() === 404) return false;
   if (actual.getResponseCode() !== 200) throw new Error(errorGithub_(actual.getResponseCode(), actual.getContentText()));
-  const r = UrlFetchApp.fetch(url, {
+  const r = traer_(url, {
     method: 'delete', headers: cabeceras_(token), contentType: 'application/json',
     payload: JSON.stringify({ message: mensaje, sha: JSON.parse(actual.getContentText()).sha, branch: CONFIG.rama }),
     muteHttpExceptions: true,
@@ -1440,6 +1446,28 @@ function describir_(msg, hilo) {
 
 
 // ─── Utilidades ─────────────────────────────────────────────────────────────
+
+/**
+ * UrlFetchApp.fetch, con reintentos para los cortes de red breves. El 07-12 y el
+ * 09-12-2026 la lista de archivos de GitHub falló con «Dirección no disponible»
+ * (Address unavailable): la corrida siguiente funcionó, pero el aviso ya había
+ * salido. Se reintenta un error de red o un 502, 503 o 504, y solo en una lectura
+ * (GET): repetir una escritura que sí llegó podría duplicar una planilla.
+ */
+function traer_(url, opciones) {
+  const lectura = String((opciones && opciones.method) || 'get').toLowerCase() === 'get';
+  for (let intento = 0; ; intento++) {
+    const ultimo = !lectura || intento >= ESPERAS_RED.length;
+    try {
+      const r = UrlFetchApp.fetch(url, opciones);
+      if (ultimo || HTTP_PASAJERO.indexOf(r.getResponseCode()) === -1) return r;
+    } catch (e) {
+      if (ultimo || !RE_RED_PASAJERA.test(mensajeDe_(e))) throw e;
+    }
+    Utilities.sleep(ESPERAS_RED[intento]);
+  }
+}
+
 
 function alertar_(asunto, cuerpo) {
   GmailApp.sendEmail(CONFIG.avisarA, 'ALERTA — planillas en línea fiscalización web DM: ' + asunto,

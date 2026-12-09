@@ -42,6 +42,9 @@ function entorno({ github = {}, props = {}, drive = [], sinServicioDrive = false
     ahora: AHORA,
     correos: [], puts: [], deletes: [], anomalias: [], activadores: [], busquedasGmail: 0,
     permisosCreados: 0, enlacesAbiertos: 0, fallaDrive: null,
+    // Cortes de red simulados: {patron, veces, codigo?}. Sin código, UrlFetchApp
+    // lanza «Dirección no disponible», como pasó el 07-12 y el 09-12-2026.
+    fallasRed: [], intentosRed: [], esperas: [],
     props: Object.assign({ GITHUB_TOKEN: 'github_pat_prueba' }, props),
     repo: new Map(Object.entries(github).map(([k, v]) => [k, Buffer.isBuffer(v) ? v : Buffer.from(v)])),
     drive: new Map(),
@@ -218,6 +221,7 @@ function entorno({ github = {}, props = {}, drive = [], sinServicioDrive = false
         .update(typeof v === 'string' ? Buffer.from(v, 'utf8') : sinSigno(v)).digest()),
       formatDate: d => d.toISOString(),
       getUuid: () => '1234-5678',
+      sleep(ms) { estado.esperas.push(ms); },
       newBlob: datos => ({
         getBytes: () => firmados(typeof datos === 'string' ? Buffer.from(datos, 'utf8') : sinSigno(datos)),
         getDataAsString: () => (typeof datos === 'string' ? datos : sinSigno(datos).toString('utf8')),
@@ -232,6 +236,13 @@ function entorno({ github = {}, props = {}, drive = [], sinServicioDrive = false
       createLabel(n) { estado.etiquetas.add(n); return { n }; },
     },
     UrlFetchApp: { fetch(url, op = {}) {
+      const falla = estado.fallasRed.find(f => url.includes(f.patron) && f.veces > 0);
+      if (falla) {
+        falla.veces--;
+        estado.intentosRed.push((op.method || 'get') + ' ' + falla.patron);
+        if (falla.codigo) return respuesta(falla.codigo, { message: 'falla simulada' });
+        throw new Error('Dirección no disponible: ' + url);
+      }
       if (url.startsWith('https://api.github.com/')) return githubApi(url, op);
       if (url.startsWith('https://www.googleapis.com/')) return driveApi(url, op);
       estado.anomalias.push('URL inesperada: ' + url);
@@ -676,6 +687,47 @@ test('si Drive falla, el correo se revisa igual, se avisa una vez y la ejecució
   ctx.sincronizar();
   assert.equal(planillas(estado).length, 1, 'cuando Drive vuelve, se publica');
   assert.equal(avisos(estado).length, 1);
+});
+
+test('un corte de red breve al leer GitHub se reintenta en la misma corrida y no avisa', () => {
+  const { ctx, estado } = entorno({ github: repoConAgujas() });
+  estado.fallasRed.push({ patron: '/git/trees/', veces: 1 });
+  ctx.sincronizar();
+  assert.deepEqual(estado.esperas, [2000], 'una pausa y el segundo intento funcionó');
+  assert.equal(alertas(estado).length, 0);
+  assert.equal(planillas(estado).length, 1, 'el reporte se publicó igual');
+  assert.equal(avisos(estado).length, 1);
+});
+
+test('un 502 o 503 de GitHub también se reintenta', () => {
+  const { ctx, estado } = entorno({ github: repoConAgujas() });
+  estado.fallasRed.push({ patron: '/git/trees/', veces: 2, codigo: 502 });
+  ctx.sincronizar();
+  assert.deepEqual(estado.esperas, [2000, 5000]);
+  assert.equal(alertas(estado).length, 0);
+  assert.equal(planillas(estado).length, 1);
+});
+
+test('si el corte sigue después de los reintentos, avisa como antes y la corrida siguiente lo resuelve', () => {
+  const { ctx, estado } = entorno({ github: repoConAgujas() });
+  estado.fallasRed.push({ patron: '/git/trees/', veces: 3 });
+  assert.throws(() => ctx.sincronizar(), /publicar: Dirección no disponible/);
+  assert.deepEqual(estado.esperas, [2000, 5000], 'tres intentos y no más');
+  assert.equal(alertas(estado).length, 1);
+  assert.match(alertas(estado)[0].asunto, /el script falló \(publicar\)/);
+  assert.equal(estado.busquedasGmail, 1, 'la revisión del correo siguió');
+  ctx.sincronizar();
+  assert.equal(planillas(estado).length, 1);
+});
+
+test('una escritura que falla por la red no se repite: no se duplica la planilla', () => {
+  const { ctx, estado } = entorno({ github: repoConAgujas() });
+  estado.fallasRed.push({ patron: '/upload/drive/', veces: 1 });
+  assert.throws(() => ctx.sincronizar(), /publicar: .*Dirección no disponible/);
+  assert.deepEqual(estado.intentosRed, ['post /upload/drive/'], 'un solo intento');
+  assert.deepEqual(estado.esperas, []);
+  ctx.sincronizar();
+  assert.equal(planillas(estado).length, 1, 'una sola planilla');
 });
 
 test('sin token de GitHub: avisa una vez y no hace nada más', () => {

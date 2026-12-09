@@ -53,6 +53,7 @@ function entorno({ hilos = [], github = {}, props = {}, fallaGithub = null } = {
       DigestAlgorithm: { SHA_1: 'sha1' },
       computeDigest: (alg, bytes) => firmados(crypto.createHash(alg).update(sinSigno(bytes)).digest()),
       formatDate: d => d.toISOString(),
+      sleep() {},
     },
     GmailApp: {
       search(consulta, inicio, max) { estado.busquedas.push(consulta); return hilos.slice(inicio, inicio + max); },
