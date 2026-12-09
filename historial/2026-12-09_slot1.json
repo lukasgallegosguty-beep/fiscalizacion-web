@@ -1,0 +1,12 @@
+{
+  "categoria": "guantes-quirurgicos",
+  "nombre": "Guantes quirúrgicos de látex",
+  "fecha": "2026-12-09",
+  "dia": "miércoles",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_guantes-quirurgicos_09-12-2026.xlsx",
+  "inspector": "lgallegos@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 27,
+  "notas": "11 ofertas descartadas por jurisdicción (tiendas de España, Argentina, Perú, Colombia, México y Dhisve en USD). Bloquearon el acceso Mercado Libre y Yapo (403) y, con Cloudflare, House Otazam y Eksa Dental, por eso no se revisaron las imágenes de las 3 de Otazam; Cegamed estaba caído (503)."
+}
