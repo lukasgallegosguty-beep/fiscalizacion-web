@@ -708,16 +708,44 @@ test('un 502 o 503 de GitHub también se reintenta', () => {
   assert.equal(planillas(estado).length, 1);
 });
 
-test('si el corte sigue después de los reintentos, avisa como antes y la corrida siguiente lo resuelve', () => {
+test('un corte que dura más que los reintentos no avisa si la corrida siguiente funciona', () => {
   const { ctx, estado } = entorno({ github: repoConAgujas() });
   estado.fallasRed.push({ patron: '/git/trees/', veces: 3 });
   assert.throws(() => ctx.sincronizar(), /publicar: Dirección no disponible/);
   assert.deepEqual(estado.esperas, [2000, 5000], 'tres intentos y no más');
-  assert.equal(alertas(estado).length, 1);
-  assert.match(alertas(estado)[0].asunto, /el script falló \(publicar\)/);
+  assert.equal(alertas(estado).length, 0, 'un corte suelto no se avisa');
   assert.equal(estado.busquedasGmail, 1, 'la revisión del correo siguió');
   ctx.sincronizar();
   assert.equal(planillas(estado).length, 1);
+  assert.equal(alertas(estado).length, 0);
+  assert.equal(estado.props['seguidas:publicar'], undefined, 'la cuenta vuelve a cero');
+});
+
+test('si el corte sigue tres corridas seguidas, avisa una vez', () => {
+  const { ctx, estado } = entorno({ github: repoConAgujas() });
+  estado.fallasRed.push({ patron: '/git/trees/', veces: 9 });
+  assert.throws(() => ctx.sincronizar());
+  assert.throws(() => ctx.sincronizar());
+  assert.equal(alertas(estado).length, 0, 'dos corridas: todavía no');
+  assert.throws(() => ctx.sincronizar());
+  assert.equal(alertas(estado).length, 1, 'a la tercera, sí');
+  assert.match(alertas(estado)[0].asunto, /el script falló \(publicar\)/);
+  assert.match(alertas(estado)[0].cuerpo, /en 3 corridas seguidas/);
+  ctx.sincronizar();
+  assert.equal(planillas(estado).length, 1, 'cuando vuelve la red, se publica');
+  assert.equal(alertas(estado).length, 1);
+});
+
+test('dos cortes separados por una corrida buena no suman', () => {
+  const { ctx, estado } = entorno({ github: repoConAgujas() });
+  estado.fallasRed.push({ patron: '/git/trees/', veces: 6 });
+  assert.throws(() => ctx.sincronizar());
+  assert.throws(() => ctx.sincronizar());
+  ctx.sincronizar();
+  estado.fallasRed.push({ patron: '/git/trees/', veces: 6 });
+  assert.throws(() => ctx.sincronizar());
+  assert.throws(() => ctx.sincronizar());
+  assert.equal(alertas(estado).length, 0);
 });
 
 test('una escritura que falla por la red no se repite: no se duplica la planilla', () => {

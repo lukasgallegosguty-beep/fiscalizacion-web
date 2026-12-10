@@ -111,11 +111,18 @@ const TIPO_CARPETA = 'application/vnd.google-apps.folder';
 const ESPERAS_RED = [2000, 5000];
 const HTTP_PASAJERO = [502, 503, 504];
 const RE_RED_PASAJERA = /Address unavailable|Dirección no disponible|DNS|Timeout|tiempo de espera|timed out|Unexpected error|Error inesperado/i;
+// Un corte que dura más que esos reintentos casi siempre se resuelve en la corrida
+// siguiente: el 10-12-2026 uno duró más de los 7 segundos. Se avisa recién si la
+// misma parte falla así en tres corridas seguidas (unos 45 minutos). Cualquier
+// otro error, como un token vencido, se avisa en la primera.
+const CORRIDAS_ANTES_DE_AVISAR = 3;
+const RE_FALLA_PASAJERA = new RegExp(RE_RED_PASAJERA.source + '|respondió 50[234]', 'i');
 
 // Lo que el script recuerda, en las propiedades del proyecto.
 const PROCESADO = 'procesado:';        // un correo ya procesado
 const ALERTADO = 'alertado:';          // un aviso ya enviado
 const PLANILLA = 'planilla:';          // cada planilla publicada, por el nombre del Excel
+const SEGUIDAS = 'seguidas:';          // corridas seguidas en que falló cada parte
 const CARPETA_DE = 'carpeta:';         // las carpetas del Drive: raiz, consolidados, <slug>
 const ESPEJO_HASTA = 'espejo:hasta';   // hasta cuándo se revisaron las ediciones
 const DIAS_MEMORIA = 60;
@@ -177,12 +184,19 @@ function sincronizar() {
     for (const [parte, descripcion, paso] of partes) {
       try {
         resumen[parte] = paso(props, token);
+        props.deleteProperty(SEGUIDAS + parte);
       } catch (e) {
         resumen[parte] = { error: mensajeDe_(e) };
         errores.push(parte + ': ' + mensajeDe_(e));
-        // Un error que queda solo en el registro de ejecuciones no lo ve nadie.
+        const seguidas = Number(props.getProperty(SEGUIDAS + parte) || 0) + 1;
+        props.setProperty(SEGUIDAS + parte, String(seguidas));
+        // Un corte de red breve no se avisa: la corrida siguiente lo resuelve. Ver
+        // CORRIDAS_ANTES_DE_AVISAR. Lo demás, sí: solo en el registro no lo ve nadie.
+        if (RE_FALLA_PASAJERA.test(mensajeDe_(e)) && seguidas < CORRIDAS_ANTES_DE_AVISAR) continue;
         alertarUnaVez_(props, 'error:' + parte + ':' + hoy_(), 'el script falló (' + parte + ')',
-          descripcion + ' se cayó con este error:\n\n' + (e && e.stack ? e.stack : String(e)) +
+          descripcion + ' se cayó con este error' +
+          (seguidas > 1 ? ', en ' + seguidas + ' corridas seguidas' : '') + ':\n\n' +
+          (e && e.stack ? e.stack : String(e)) +
           '\n\nLo demás siguió funcionando. Se vuelve a intentar sola cada 15 minutos; ' +
           'este aviso no se repite hoy.');
       }
