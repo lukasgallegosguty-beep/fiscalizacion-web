@@ -1,0 +1,12 @@
+{
+  "categoria": "kits-vih-profesional",
+  "nombre": "Kits VIH uso profesional",
+  "fecha": "2026-12-10",
+  "dia": "jueves",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_kits-vih-profesional_10-12-2026.xlsx",
+  "inspector": "lgallegos@ispch.cl",
+  "hallazgos": 2,
+  "detectados": 2,
+  "notas": "9 ofertas descartadas por jurisdicción (México x3, Colombia x3, Argentina, Perú, Praxisdienst-Europa). Mercado Libre bloqueó el acceso a la rutina; Arquimed volvió a responder y de ahí salen los 2 hallazgos (m-PIMA Abbott, el de carga viral con alcance dudoso). La ficha ELINE VIH 1+2 de unmedical.cl, ya alertada en la N°054/26, sigue en línea."
+}
