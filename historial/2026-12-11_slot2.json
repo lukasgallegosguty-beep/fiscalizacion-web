@@ -1,0 +1,12 @@
+{
+  "categoria": "preservativos-femeninos",
+  "nombre": "Preservativos femeninos",
+  "fecha": "2026-12-11",
+  "dia": "viernes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_preservativos-femeninos_11-12-2026.xlsx",
+  "inspector": "lgallegos@ispch.cl",
+  "hallazgos": 0,
+  "detectados": 0,
+  "notas": "0 ofertas descartadas por jurisdicción. Bloquearon el acceso: Mercado Libre y Ripley (403); Lider, aprofa.cl y farmaciatudecision.cl (anti-robot); lacasadeloscondones.cl y condonerianacional.cl no resolvieron DNS. Pista manual: posible 'Trojan' 5 u. y genéricos de compra internacional en ML; Uniq Air en condonerianacional.cl."
+}
