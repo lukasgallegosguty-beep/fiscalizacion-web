@@ -1,0 +1,12 @@
+{
+  "categoria": "autotest-vih",
+  "nombre": "Autotest VIH",
+  "fecha": "2026-12-14",
+  "dia": "lunes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_autotest-vih_14-12-2026.xlsx",
+  "inspector": "mmedina@ispch.cl",
+  "hallazgos": 0,
+  "detectados": 0,
+  "notas": "Sin ofertas nuevas: todas las fichas de test VIH encontradas ya estaban en reportes anteriores. Se descartaron 2 ofertas por jurisdicción (una farmacia de España y una de Francia). Bloquearon el acceso Mercado Libre (403), Cruz Verde, Ripley, Lider, Rappi y Novasalud; farmalatina.cl cargó solo en parte, y su ficha OnSite HIV Ag/Ab 4ta generación (marca sin registro) queda para revisión manual."
+}
