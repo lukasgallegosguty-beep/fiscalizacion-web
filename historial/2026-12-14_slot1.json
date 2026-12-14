@@ -1,0 +1,12 @@
+{
+  "categoria": "agujas-hipodermicas",
+  "nombre": "Agujas hipodérmicas",
+  "fecha": "2026-12-14",
+  "dia": "lunes",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_agujas-hipodermicas_14-12-2026.xlsx",
+  "inspector": "mmedina@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 185,
+  "notas": "Del total de 185, 64 son ofertas nuevas encontradas hoy y 121 vuelven del anexo del 07-12 sin reabrirse. Se descartaron 11 ofertas por jurisdicción (tiendas de México, Perú, Colombia, Argentina, EE.UU., España y Reino Unido). Bloquearon el acceso Mercado Libre (403), Ripley, Cruz Verde, Vicamat, Megamed, PetBJ, Ortopedia Suiza, Biofar, Variedades Adonays y Vassan (robots), y Salcobrand dio error."
+}
