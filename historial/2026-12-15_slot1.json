@@ -1,0 +1,12 @@
+{
+  "categoria": "desfibriladores-dea",
+  "nombre": "Desfibriladores externos automáticos (DEA)",
+  "fecha": "2026-12-15",
+  "dia": "martes",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_desfibriladores-dea_15-12-2026.xlsx",
+  "inspector": "mmedina@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 47,
+  "notas": "Se descartaron 12 ofertas por jurisdicción (sitios de España, Guatemala y otros extranjeros, y dos fichas de vetepet.cl que solo despachan a EE.UU. y Canadá). Bloquearon el acceso: Mercado Libre, Yapo (dos avisos sin leer), Megamed, Coldiab y Tienda Electromedicina; el sitio del ISP tampoco abrió, así que se usó el listado DEA del 24-06-2026."
+}
