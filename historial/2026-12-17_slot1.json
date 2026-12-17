@@ -1,0 +1,12 @@
+{
+  "categoria": "jeringas-hipodermicas",
+  "nombre": "Jeringas hipodérmicas",
+  "fecha": "2026-12-17",
+  "dia": "jueves",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_jeringas-hipodermicas_17-12-2026.xlsx",
+  "inspector": "mmedina@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 19,
+  "notas": "4 ofertas descartadas por jurisdicción (timinsumosmedicos.com y distribuidoraferlo.com de México, farmaciajockeyclub.com de Argentina, varmedical.com de Costa Rica). Mercado Libre (403), farmaciasole.cl (robots) y artmedical.cl/medicaltekonline (error) bloquearon el acceso; las 10 ofertas que vuelven del anexo del 10-12 no se pudieron re-verificar (red)."
+}
