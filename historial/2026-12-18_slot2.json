@@ -1,0 +1,12 @@
+{
+  "categoria": "preservativos-femeninos",
+  "nombre": "Preservativos femeninos",
+  "fecha": "2026-12-18",
+  "dia": "viernes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_preservativos-femeninos_18-12-2026.xlsx",
+  "inspector": "mmedina@ispch.cl",
+  "hallazgos": 2,
+  "detectados": 2,
+  "notas": "Corrida desde Claude Duet. 1 NO REGISTRADO nuevo: Secretos de Amor 'Kit Sorpresa de Navidad' incluye condón femenino Ormelle (alerta 368-26). 1 REGISTRADO: APROFAR en aprofa.cl con otra URL (DM 584/22). URLs ya en el ciclo siguen en línea (japijane, aprofa, lamenstruante, secretosdeamor, blackmask). Descartes por jurisdicción: farmacialameda/farmacialiceo (España), sitios de México. Sin revisar: Mercado Libre (no se abrió), Lider (verificación anti-bot), Cruz Verde y Salcobrand (no legibles), lacasadeloscondones, citotools y conmigoycontigo (no respondieron). uniqcondoms.com es dominio estacionado."
+}
