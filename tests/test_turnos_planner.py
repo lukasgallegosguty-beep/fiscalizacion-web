@@ -134,16 +134,26 @@ class TurnosContraElPlanner(unittest.TestCase):
                 continue
             anio, mes = anio_mes(f["periodo"])
             dia = 3 if (anio, mes) >= (2026, 11) else 1
-            cierre = f["lunes"] + timedelta(days=dia)
+            cierre = rotacion.CIERRES_EXCEPCIONALES.get((anio, mes), f["lunes"] + timedelta(days=dia))
+            self.assertEqual(rotacion.lunes_de(cierre), f["lunes"], "un cierre movido sigue en su semana")
             with self.subTest(periodo=f["periodo"]):
                 self.assertEqual(rotacion.dia_consolidacion(anio, mes), cierre)
                 plan = rotacion.plan_consolidacion(cierre)
                 self.assertTrue(plan["es_hoy"])
                 self.assertEqual(plan["periodo"], f["periodo"])
                 self.assertEqual(plan["fecha"], cierre.isoformat())
-                self.assertEqual(plan["dia"], "jueves" if dia == 3 else "martes")
+                if (anio, mes) not in rotacion.CIERRES_EXCEPCIONALES:
+                    self.assertEqual(plan["dia"], "jueves" if dia == 3 else "martes")
                 # El día anterior de esa semana no es el cierre.
                 self.assertFalse(rotacion.plan_consolidacion(cierre - timedelta(days=1))["es_hoy"])
+
+    def test_diciembre_2026_cierra_el_miercoles_23(self):
+        """Por las fiestas: el consolidado se generó el 23-12 y la rutina del jueves 24
+        termina en el paso 1 en vez de generar otro."""
+        self.assertEqual(rotacion.dia_consolidacion(2026, 12), date(2026, 12, 23))
+        self.assertTrue(rotacion.plan_consolidacion(date(2026, 12, 23))["es_hoy"])
+        self.assertFalse(rotacion.plan_consolidacion(date(2026, 12, 24))["es_hoy"])
+        self.assertEqual(rotacion.dia_consolidacion(2027, 1), date(2027, 1, 28), "enero sigue en jueves")
 
     def test_ningun_cierre_cae_en_feriado(self):
         """La rutina del cierre corre solo los jueves: si uno cayera en feriado, no

@@ -48,7 +48,7 @@ del mes es la de cierre: no se busca.
 | 30-11-2026 | Emilio |
 | 07-12-2026 | Lukas |
 | 14-12-2026 | María Inés |
-| 21-12-2026 | Cierre de diciembre (consolidado el jueves 24-12) |
+| 21-12-2026 | Cierre de diciembre (consolidado adelantado al miércoles 23-12 por las fiestas) |
 | 28-12-2026 | Emilio (es la semana 1 de enero de 2027) |
 | 04-01-2027 | Lukas |
 | 11-01-2027 | María Inés |
