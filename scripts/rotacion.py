@@ -199,6 +199,13 @@ ORGANIZADOR = {"nombre": "Lukas Gallegos", "email": "lgallegos@ispch.cl"}
 DIA_CONSOLIDACION = 3           # jueves (0 = lunes)
 DIA_CONSOLIDACION_ANTERIOR = 1  # martes, hasta el cierre de octubre de 2026
 INICIO_CIERRE_JUEVES = (2026, 11)
+# Cierres que se movieron por una vez. Con la fecha aquí, la rutina del cierre
+# del día que correspondía termina en el paso 1, sin repetir el consolidado.
+CIERRES_EXCEPCIONALES = {
+    # Por las fiestas, el de diciembre de 2026 se adelantó del jueves 24-12 al
+    # miércoles 23-12 (pedido el 23-12-2026) y se generó a mano.
+    (2026, 12): date(2026, 12, 23),
+}
 HORA_CONSOLIDACION = "07:30"  # envío del consolidado
 HORA_REUNION = (9, 0)         # inicio de la reunión mensual
 DURACION_REUNION_MIN = 60
@@ -361,8 +368,11 @@ def lunes_cierre(anio, mes):
 def dia_consolidacion(anio, mes):
     """El día del consolidado y de la reunión: el jueves de la última semana.
 
-    Hasta el cierre de octubre de 2026 fue el martes (INICIO_CIERRE_JUEVES).
+    Hasta el cierre de octubre de 2026 fue el martes (INICIO_CIERRE_JUEVES). Los
+    que se movieron por una vez están en CIERRES_EXCEPCIONALES.
     """
+    if (anio, mes) in CIERRES_EXCEPCIONALES:
+        return CIERRES_EXCEPCIONALES[(anio, mes)]
     dia = DIA_CONSOLIDACION if (anio, mes) >= INICIO_CIERRE_JUEVES else DIA_CONSOLIDACION_ANTERIOR
     return lunes_cierre(anio, mes) + timedelta(days=dia)
 

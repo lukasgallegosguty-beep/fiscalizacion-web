@@ -136,7 +136,10 @@ para Emilio.
 **A qué mes pertenece una semana.** Desde el periodo 2026-11, una semana de lunes
 a viernes es del mes de su **viernes**, que es como la cuenta el Planner. La del
 lunes 28-12-2026 termina el viernes 01-01-2027: es la semana 1 de enero, no la
-quinta de diciembre, y por eso diciembre de 2026 cierra el jueves 24-12.
+quinta de diciembre, y por eso diciembre de 2026 cerraba el jueves 24-12. Por las
+fiestas se adelantó al miércoles 23-12 y se generó a mano: un cierre movido por una
+vez va en `CIERRES_EXCEPCIONALES` de `rotacion.py`, y así la rutina del jueves
+termina en el paso 1 sin repetir el consolidado.
 
 Hasta 2026-10 la semana fue del mes de su **miércoles**, donde cae la mayoría de
 sus días hábiles: la del lunes 31-08-2026 es la semana 1 de septiembre.
