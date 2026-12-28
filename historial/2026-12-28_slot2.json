@@ -1,0 +1,12 @@
+{
+  "categoria": "autotest-vih",
+  "nombre": "Autotest VIH",
+  "fecha": "2026-12-28",
+  "dia": "lunes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_autotest-vih_28-12-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 1,
+  "detectados": 1,
+  "notas": "Se descartaron 8 ofertas por jurisdicción (Colombia, España, México y 2 importaciones de Ubuy) y bloquearon el acceso Mercado Libre, Ripley, Lider y Rappi. Seguimiento de la Alerta N°831/26: el 28-12-2026 Búho seguía vendiendo el test La Prepie de sífilis, VIH y hepatitis B a $13.490; el enlace está en la hoja Búsquedas Marketplace."
+}
