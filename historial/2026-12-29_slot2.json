@@ -1,0 +1,12 @@
+{
+  "categoria": "guantes-examinacion",
+  "nombre": "Guantes de examen médico",
+  "fecha": "2026-12-29",
+  "dia": "martes",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_guantes-examinacion_29-12-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 52,
+  "notas": "Se descartaron unas 30 ofertas por jurisdicción (tiendas de España, Colombia, Argentina, México, Ecuador, Perú y otros). Mercado Libre y Yapo bloquearon el acceso, y Falabella mostró el listado sin enlaces a las fichas. No abrir plenix.cl: muestra una falsa verificación que pide pegar un comando en el equipo, señal de sitio comprometido."
+}
