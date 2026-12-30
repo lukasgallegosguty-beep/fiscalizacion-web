@@ -1,0 +1,12 @@
+{
+  "categoria": "guantes-quirurgicos",
+  "nombre": "Guantes quirúrgicos de látex",
+  "fecha": "2026-12-30",
+  "dia": "miércoles",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_guantes-quirurgicos_30-12-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 66,
+  "notas": "No apareció ninguna oferta NO REGISTRADO, aun con rondas extra en tiendas chicas; en Mercado Libre hay dos pistas prioritarias para revisar a mano (hoja Búsquedas Marketplace). Se descartaron por jurisdicción 2 fichas de DHISVE (Ecuador) y resultados de tiendas de España, México, Perú, Colombia y otros. Mercado Libre pidió iniciar sesión y Yapo bloqueó el acceso; Falabella sí se pudo leer."
+}
