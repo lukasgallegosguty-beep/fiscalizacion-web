@@ -1,0 +1,12 @@
+{
+  "categoria": "jeringas-con-agujas",
+  "nombre": "Jeringas con agujas hipodérmicas",
+  "fecha": "2026-12-30",
+  "dia": "miércoles",
+  "slot": 2,
+  "archivo": "Fiscalizacion_Web_DM_jeringas-con-agujas_30-12-2026.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 668,
+  "notas": "De las 668 ofertas, 283 vienen del anexo del 16-12-2026 y 385 son nuevas; se descartaron 10 por jurisdicción (Colombia y Ecuador). Mercado Libre, Ripley y Yapo bloquearon el acceso y Lider no entregó resultados legibles; Falabella y Paris sí se pudieron leer."
+}
