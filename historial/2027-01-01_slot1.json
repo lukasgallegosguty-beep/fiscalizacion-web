@@ -1,0 +1,13 @@
+{
+  "categoria": "preservativos-masculinos",
+  "nombre": "Preservativos masculinos (látex y sintéticos)",
+  "fecha": "2027-01-01",
+  "dia": "viernes",
+  "slot": 1,
+  "archivo": "Fiscalizacion_Web_DM_preservativos-masculinos_01-01-2027.xlsx",
+  "inspector": "emillan@ispch.cl",
+  "hallazgos": 10,
+  "detectados": 198,
+  "notas": "Se descartaron por jurisdicción 5 tiendas (Convending de España, Ubuy, Cosmetic2go, WorldCondoms y JapanCondoms) y no se repitieron 2 publicaciones Snugger Fit de CondonExpress, línea ya procesada en la alerta 730. No se pudo revisar Mercado Libre, Ripley, TuCondón ni La Casa de los Condones; los enlaces para mirar a mano están en la hoja de marketplace.",
+  "feriado": "Año Nuevo"
+}
